@@ -9,6 +9,9 @@ import lombok.ToString;
 @Setter
 @ToString
 @NoArgsConstructor
-public class Topping extends Prodotti {
 
+public class Topping extends Prodotti {
+    public Topping(String nome, double prezzo, int calorie) {
+        super(nome, prezzo, calorie);
+    }
 }
