@@ -17,7 +17,7 @@ public class U5W1D1Application {
         System.out.println("PIZZE");
         for (Prodotti p : menu.getProdottiMenu()) {
             if (p instanceof Pizza) {
-                System.out.println(p.getNome() + " - €" + p.getPrezzo() + " - " + p.getCalorie() + " kcal");
+                System.out.println(p.getNome() + " - " + p.getPrezzo() + " € - " + p.getCalorie() + " kcal");
             }
         }
 
@@ -26,7 +26,7 @@ public class U5W1D1Application {
         System.out.println("TOPPINGS");
         for (Prodotti p : menu.getProdottiMenu()) {
             if (p instanceof Topping) {
-                System.out.println(p.getNome() + " - €" + p.getPrezzo() + " - " + p.getCalorie() + " kcal");
+                System.out.println(p.getNome() + " - " + p.getPrezzo() + " € - " + p.getCalorie() + " kcal");
             }
         }
 
@@ -36,7 +36,7 @@ public class U5W1D1Application {
         System.out.println("BEVANDE");
         for (Prodotti p : menu.getProdottiMenu()) {
             if (p instanceof Bevanda) {
-                System.out.println(p.getNome() + " - €" + p.getPrezzo() + " - " + p.getCalorie() + " kcal");
+                System.out.println(p.getNome() + " - " + p.getPrezzo() + " € - " + p.getCalorie() + " kcal");
             }
         }
 
