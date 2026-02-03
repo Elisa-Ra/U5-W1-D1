@@ -1,12 +1,10 @@
 package elisaraeli.U5W1D1.runners;
 
 import elisaraeli.U5W1D1.entities.*;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 @Component
-@Slf4j
 public class RunnerMenu implements CommandLineRunner {
 
     private final Menu menu;
@@ -20,26 +18,29 @@ public class RunnerMenu implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-        log.info("MENU DELLA PIZZERIA EPIPIZZA");
+        System.out.println("MENU DELLA PIZZERIA EPIPIZZA");
+
         // PIZZE
-        log.info("\nPIZZE: ");
+        System.out.println("\nPIZZE:");
         for (Prodotti p : menu.getProdottiMenu()) {
             if (p instanceof Pizza) {
-                log.info("- {} (€{})", p.getNome(), p.getPrezzo());
+                System.out.println("- " + p.getNome() + " (€" + p.getPrezzo() + ")");
             }
         }
+
         // TOPPINGS
-        log.info("\nTOPPINGS: ");
+        System.out.println("\nTOPPINGS:");
         for (Prodotti p : menu.getProdottiMenu()) {
             if (p instanceof Topping) {
-                log.info("- {} (€{}) - {} kcal", p.getNome(), p.getPrezzo(), p.getCalorie());
+                System.out.println("- " + p.getNome() + " (€" + p.getPrezzo() + ") - " + p.getCalorie() + " kcal");
             }
         }
+
         // BEVANDE
-        log.info("\nBEVANDE: ");
+        System.out.println("\nBEVANDE:");
         for (Prodotti p : menu.getProdottiMenu()) {
             if (p instanceof Bevanda) {
-                log.info("- {} (€{})", p.getNome(), p.getPrezzo());
+                System.out.println("- " + p.getNome() + " (€" + p.getPrezzo() + ")");
             }
         }
 
@@ -49,7 +50,7 @@ public class RunnerMenu implements CommandLineRunner {
         // Creazione ordine
         Ordine ordine = new Ordine(1, tavolo, 4, costoCoperto);
 
-        // Aggiunta prodotti
+        // Aggiungo i prodotti
         for (Prodotti p : menu.getProdottiMenu()) {
             if (p instanceof Pizza && p.getNome().equals("Pizza salame")) {
                 ordine.aggiungiProdotto(p);
@@ -59,12 +60,12 @@ public class RunnerMenu implements CommandLineRunner {
             }
         }
 
-        log.info("\nECCO L'ORDINE: ");
-        log.info("Numero ordine: {}", ordine.getNumeroOrdine());
-        log.info("Tavolo: {}", ordine.getTavolo().getNumero());
-        log.info("Coperti: {}", ordine.getNumeroCoperti());
-        log.info("Ora: {}", ordine.getOraAcquisizione());
-        log.info("Totale: €{}", ordine.getTotale());
+        // STAMPO
+        System.out.println("\nECCO L'ORDINE:");
+        System.out.println("Numero ordine: " + ordine.getNumeroOrdine());
+        System.out.println("Tavolo: " + ordine.getTavolo().getNumero());
+        System.out.println("Coperti: " + ordine.getNumeroCoperti());
+        System.out.println("Ora: " + ordine.getOraAcquisizione());
+        System.out.println("Totale: €" + ordine.getTotale());
     }
 }
-
