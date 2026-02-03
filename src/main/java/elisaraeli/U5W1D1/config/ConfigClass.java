@@ -2,6 +2,7 @@ package elisaraeli.U5W1D1.config;
 
 import elisaraeli.U5W1D1.entities.*;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -9,6 +10,9 @@ import java.util.List;
 
 @Configuration
 public class ConfigClass {
+    @Value("${coperto.costo}")
+    private double costoCoperto;
+
     /// //////// TOPPINGS ///////////
     @Bean
     public Topping Formaggio() {
@@ -78,6 +82,11 @@ public class ConfigClass {
             menu.addProdotto(p);
         }
         return menu;
+    }
+
+    @Bean
+    public Double costoCoperto() {
+        return costoCoperto;
     }
 
 }
